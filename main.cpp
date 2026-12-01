@@ -14,8 +14,8 @@ int main()
     UserInterface ui;
     Game game(ui.chooseNumPlayers());
 
-    game.setup();    // build, shuffle, and deal
-    game.run();      // returns once a player wins
+    game.setup(); // build, shuffle, and deal
+    game.run(); // returns once a player wins
 
     return 0;
 }

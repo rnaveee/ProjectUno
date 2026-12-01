@@ -92,6 +92,10 @@ void Game::setup()
         first = drawPile.drawTopCard();
     }
     discardPile.addCard(first);
+
+    // let each player look at their starting hand in private
+    for (int p = 0; p < numPlayers; p++)
+        ui.previewHand(players[p], p == numPlayers - 1);
 }
 
 void Game::run()
@@ -117,19 +121,10 @@ void Game::run()
 
 void Game::takeTurn()
 {
-    // count the cards held by the other players
-    int otherCardCount = 0;
-    for (int i = 0; i < numPlayers; i++)
-    {
-        if (i != currentPlayer)
-            otherCardCount = otherCardCount + players[i].getNumCards();
-    }
-
     bool turnOver = false;
     while (!turnOver)
     {
-        ui.showPlayerInfo(players[currentPlayer], discardPile.viewTopCard(),
-                          otherCardCount);
+        ui.showPlayerInfo(players[currentPlayer], discardPile.viewTopCard());
         int choice = ui.showMenu();
 
         if (choice == 1)            // play a card
@@ -148,8 +143,8 @@ void Game::takeTurn()
         }
         else if (choice == 2)       // draw a card
         {
-            drawUntilPlayable();
-            turnOver = true;
+            // after drawing a playable card the player returns to the menu
+            turnOver = !drawUntilPlayable();
         }
         else if (choice == 3)       // view cards, turn does not end
             ui.showHand(players[currentPlayer]);
@@ -188,7 +183,7 @@ void Game::playCard(int cardIndex)
     applyCardEffect(played);
 }
 
-void Game::drawUntilPlayable()
+bool Game::drawUntilPlayable()
 {
     bool found = false;
     bool outOfCards = false;
@@ -212,28 +207,11 @@ void Game::drawUntilPlayable()
     }
 
     if (found)
-    {
-        // the player now has a playable card, so prompt them to play
-        ui.showHand(players[currentPlayer]);
-
-        bool played = false;
-        while (!played)
-        {
-            int index = ui.chooseCard(players[currentPlayer]) - 1;
-
-            if (index < 0 || index >= players[currentPlayer].getNumCards())
-                ui.showMessage("Error: That card does not exist. Please choose again");
-            else if (!isValidPlay(players[currentPlayer].getCard(index)))
-                ui.showMessage("Error: Card is unplayable. Please choose again");
-            else
-            {
-                playCard(index);
-                played = true;
-            }
-        }
-    }
+        ui.showHand(players[currentPlayer]);    // offer to show the new cards
     else
         ui.showMessage("There are no cards left to draw. Your turn ends");
+
+    return found;
 }
 
 void Game::applyCardEffect(Card card)
@@ -257,7 +235,7 @@ void Game::applyCardEffect(Card card)
     else if (type == cardType::WILD || type == cardType::DRAW_FOUR)
     {
         // the player chooses a new colour, saved on the top discard card
-        cardColor newColor = ui.chooseColor();
+        cardColor newColor = ui.chooseColor(players[currentPlayer]);
         Card top = discardPile.drawTopCard();
         top.setColor(newColor);
         discardPile.addCard(top);

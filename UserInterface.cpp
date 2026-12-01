@@ -101,11 +101,11 @@ namespace
     // Prints a hand on one line, with the cards numbered from 1
     void printCards(const Player& player)
     {
-        std::cout << "\nYour cards are: ";
+        std::cout << "\nYour cards are:\n";
         for (int i = 0; i < player.getNumCards(); i++)
         {
             if (i > 0)
-                std::cout << ", ";
+                std::cout << "\n";
             std::cout << "(" << i + 1 << ") ";
             printCard(player.getCard(i));
         }
@@ -148,8 +148,7 @@ int UserInterface::showMenu()
                      "View cards (2)", 0, 2) + 1;
 }
 
-void UserInterface::showPlayerInfo(const Player& player, const Card& topCard,
-                                   int /* otherCardCount: not shown */)
+void UserInterface::showPlayerInfo(const Player& player, const Card& topCard)
 {
     if (newTurn)
     {

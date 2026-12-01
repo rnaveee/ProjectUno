@@ -1,0 +1,9 @@
+# compiled programs and build folders
+uno
+uno.exe
+*.o
+build/
+cmake-build-*/
+
+# CLion
+.idea/

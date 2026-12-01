@@ -77,12 +77,14 @@ private:
     // The card has been removed from the hand, placed on the discard
     // pile, and its effect has been applied.
 
-    void drawUntilPlayable();
+    bool drawUntilPlayable();
     // Postcondition:
     // The current player has drawn cards from the draw pile until
-    // isValidPlay is true for a drawn card, and is then prompted to play.
+    // isValidPlay is true for a drawn card. Returns true if a playable
+    // card was drawn, and the turn continues. Returns false if no playable
+    // card remained, and the turn ends.
     // If the draw pile is empty, the discard pile (except its top card) is
-    // reshuffled into it. If no playable card remains, the turn ends.
+    // reshuffled into it.
 
     void applyCardEffect(Card card);
     // Postcondition:

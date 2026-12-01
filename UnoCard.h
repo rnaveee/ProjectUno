@@ -43,7 +43,7 @@ public:
     // the same color as topCard, or if both cards are NUMBER cards with the same number,
     // or if both cards are the same action type (Skip, Reverse, Draw Two).
     // Two NUMBER cards with different colors and different numbers do NOT match.
-    // The cards are not modified.                                          // NEW
+    // The cards are not modified.
     bool isValid(const Card& topCard) const;
 
     // overloading insertion operator for printing out card's detail

@@ -63,7 +63,13 @@ std::ostream& operator<<(std::ostream& os, const Card& card) {
         case cardColor::WILD:   colorStr = "Wild"; break;
     }
 
-    if (card.type == cardType::NUMBER) {
+    bool isWild = (card.type == cardType::WILD || card.type == cardType::DRAW_FOUR);
+
+    if (isWild && card.color != cardColor::WILD) {
+        // Wild that has been given a colour: "Wild Card (colour: Red)"
+        os << (card.type == cardType::DRAW_FOUR ? "Wild Draw Four" : "Wild Card")
+           << " (colour: " << colorStr << ")";
+    } else if (card.type == cardType::NUMBER) {
         // Output format: "Red 7"
         os << colorStr << " " << card.number;
     } else {
